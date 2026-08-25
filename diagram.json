@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "author": "DIh",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": { "env": "micropython-20231227-v1.22.0" } },
+    { "type": "wokwi-pushbutton", "id": "btn_rojo", "top": -140, "left": -320, "attrs": { "color": "red" } },
+    { "type": "wokwi-pushbutton", "id": "btn_azul", "top": -20, "left": -320, "attrs": { "color": "blue" } },
+    { "type": "wokwi-resistor", "id": "r_rojo", "top": -100, "left": 300, "rotate": 0, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r_verde", "top": 0, "left": 300, "rotate": 0, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "led_rojo", "top": -100, "left": 420, "attrs": { "color": "red" } },
+    { "type": "wokwi-led", "id": "led_verde", "top": 0, "left": 420, "attrs": { "color": "green" } }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "esp:D4", "btn_rojo:1.l", "black", [ "h0" ] ],
+    [ "btn_rojo:2.l", "esp:GND.1", "black", [ "h0" ] ],
+    [ "esp:D5", "btn_azul:1.l", "black", [ "h0" ] ],
+    [ "btn_azul:2.l", "esp:GND.1", "black", [ "h0" ] ],
+    [ "esp:D25", "r_rojo:1", "green", [ "h0" ] ],
+    [ "r_rojo:2", "led_rojo:A", "green", [ "h0" ] ],
+    [ "led_rojo:C", "esp:GND.2", "black", [ "h0" ] ],
+    [ "esp:D26", "r_verde:1", "green", [ "h0" ] ],
+    [ "r_verde:2", "led_verde:A", "green", [ "h0" ] ],
+    [ "led_verde:C", "esp:GND.2", "black", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
